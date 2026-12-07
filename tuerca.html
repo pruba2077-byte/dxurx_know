@@ -1,0 +1,29 @@
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{background:#000;color:#fff;font-family:Arial;text-align:center;margin:0}#btnTuerca{position:fixed;top:50%;left:0;transform:translateY(-50%);background:#222;border:2px solid #a100ff;color:#fff;font-size:28px;padding:12px 8px;border-radius:0 12px 12px 0;z-index:99}#panel{position:fixed;top:0;left:0;width:85%;max-width:320px;height:100%;background:#0a0a0a;border-right:3px solid #a100ff;z-index:100;display:none;text-align:left;padding:20px}.btnIdioma{background:#222;color:#fff;border:2px solid #444;padding:14px;width:100%;border-radius:10px;margin:6px 0;font-weight:bold;text-align:left}.btnIdioma.activo{background:#a100ff}.titulo{font-size:40px;color:#ffb700;margin-top:60px}</style></head>
+<body>
+<button id="btnTuerca" onclick="document.getElementById('panel').style.display='block'">⚙</button>
+<div id="panel">
+<h2 style="color:#a100ff">⚙ CONFIGURACION</h2>
+<h3>IDIOMA</h3>
+<button class="btnIdioma activo" id="btn-es" onclick="cambiar('es')">Espanol</button>
+<button class="btnIdioma" id="btn-pt" onclick="cambiar('pt')">Portugues - BRASIL</button>
+<button class="btnIdioma" id="btn-en" onclick="cambiar('en')">English</button>
+<button onclick="document.getElementById('panel').style.display='none'" style="background:red;color:#fff;padding:14px;width:100%;border:none;border-radius:10px;margin-top:20px;font-weight:bold">CERRAR</button>
+</div>
+<h1 class="titulo">DXURX_KNOW BOT</h1>
+<p data-i18n="saludo">Hola, bienvenido al bot</p>
+<p data-i18n="vincular">Vincular Subbot</p>
+<button data-i18n="generar" style="background:#a100ff;color:#fff;padding:14px;border:none;border-radius:10px;font-weight:bold">GENERAR CODIGO</button>
+<script>
+var t={
+es:{saludo:'Hola, bienvenido al bot',vincular:'Vincular Subbot',generar:'GENERAR CODIGO'},
+pt:{saludo:'Ola, bem-vindo ao bot',vincular:'Vincular Subbot',generar:'GERAR CODIGO'},
+en:{saludo:'Hello, welcome to the bot',vincular:'Link Subbot',generar:'GENERATE CODE'}
+};
+function cambiar(id){
+for(var k in t[id]){document.querySelectorAll('[data-i18n="'+k+'"]').forEach(function(e){e.innerText=t[id][k]})}
+document.getElementById('btn-es').classList.remove('activo');
+document.getElementById('btn-pt').classList.remove('activo');
+document.getElementById('btn-en').classList.remove('activo');
+document.getElementById('btn-'+id).classList.add('activo');
+}
+</script></body></html>
