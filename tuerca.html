@@ -1,17 +1,78 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mi pagina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:black;color:white;font-family:sans-serif;text-align:center}
+#inicio{padding-top:30vh}
+#btn1{font-size:22px;padding:18px 25px;border-radius:12px;border:none;background:#FF0000;color:white;font-weight:bold}
+#player{display:none}
+#barra{background:#FF0000;padding:12px;font-size:20px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+video{width:100vw;height:75vh;object-fit:cover;background:black}
+#cerrar{font-size:24px;background:none;border:none;color:white}
+#btnVol{font-size:18px;padding:12px 20px;border-radius:10px;border:none;background:#25D366;font-weight:bold;margin-top:10px}
+</style>
 </head>
 <body>
-<h1>Mi pagina</h1>
-<p>Esta es mi primera pagina web.</p>
-<button onclick="mostrarMensaje()">Haz clic aqui</button>
+
+<div id="inicio">
+<h2 style="color:#FF0000">▶ Shorts</h2>
+<p>Toca aquí para ver Shorts sin conexión</p>
+<button id="btn1" onclick="empezar()">▶ Toca aquí para ver</button>
+<p style="font-size:12px;color:#aaa">Broma - Parodia, no es YouTube oficial</p>
+</div>
+
+<div id="player">
+<div id="barra">
+<span>▶ Shorts</span>
+<span id="contador">Video 1/50</span>
+<button id="cerrar" onclick="cerrar()">✕</button>
+</div>
+<video id="v" src="video.mp4" playsinline controls></video>
+<br>
+<button id="btnVol">🔊 PONER VOLUMEN A 500</button>
+</div>
+
 <script>
-function mostrarMensaje() {
-alert("Hola! Has hecho clic en el boton.");
+let num = 1;
+let video = document.getElementById('v');
+function empezar(){
+  document.getElementById('inicio').style.display='none';
+  document.getElementById('player').style.display='block';
+  video.play();
 }
+function cerrar(){
+  video.pause();
+  document.getElementById('player').style.display='none';
+  document.getElementById('inicio').style.display='block';
+}
+video.onended = function(){
+  if(num < 50){
+    num++;
+    document.getElementById('contador').innerText = "Video " + num + "/50";
+    video.currentTime = 0;
+    video.play();
+  }
+};
+let ctx, gain;
+document.getElementById('btnVol').onclick = function(){
+  if(!ctx){
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    let source = ctx.createMediaElementSource(video);
+    gain = ctx.createGain();
+    gain.gain.value = 5.0;
+    source.connect(gain);
+    gain.connect(ctx.destination);
+  }
+  ctx.resume();
+  video.muted = false;
+  video.volume = 1.0;
+  video.play();
+  this.innerText = "VOLUMEN 500 ACTIVADO 🔥";
+};
 </script>
 </body>
 </html>
+git add .
+git commit -m "shorts parodia"
+git push
